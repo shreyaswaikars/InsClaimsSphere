@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  text-align: left;
+}
+
+/* Radix Accordion */
+[data-radix-accordion-content] {
+  overflow: hidden;
+}
+[data-state='open'][data-radix-accordion-content] {
+  animation: slideDown 150ms ease-out;
+}
+[data-state='closed'][data-radix-accordion-content] {
+  animation: slideUp 150ms ease-out;
+}
+@keyframes slideDown {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes slideUp {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+/* Toast slide-in */
+@keyframes slideIn {
+  from { transform: translateX(calc(100% + 16px)); }
+  to { transform: translateX(0); }
+}
+@keyframes hide {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
